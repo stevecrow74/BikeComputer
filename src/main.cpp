@@ -4742,18 +4742,21 @@ void updateBarometerPage()
 
         clearWidth += 2;
 
+        int clearHeight =
+            tft.fontHeight();
+
         tft.fillRect(
             BARO_CX - clearWidth / 2,
-            146,
+            155 - clearHeight / 2,
             clearWidth,
-            28,
+            clearHeight,
             themeBackground()
         );
 
         tft.drawString(
             pressureText,
             BARO_CX,
-            160
+            155
         );
 
         previousBarometerReadout =
