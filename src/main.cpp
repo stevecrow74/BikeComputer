@@ -823,6 +823,9 @@ const float BARO_MAX = 1040.0;
 
 float previousBarometerPressure = -999.0;
 
+int previousBarometerReadout = -1;
+int previousBarometerReadoutWidth = 0;
+
 bool barometerStarted = false;
 
 // ============================================================
@@ -4442,6 +4445,12 @@ void drawBarometerFace()
         themeBackground()
     );
 
+    previousBarometerReadout =
+        -1;
+
+    previousBarometerReadoutWidth =
+        0;
+
     tft.setTextDatum(
         middle_center
     );
@@ -4713,11 +4722,46 @@ void updateBarometerPage()
         pressureHpa
     );
 
-    tft.drawString(
-        pressureText,
-        BARO_CX,
-        160
-    );
+    int displayedPressure =
+        (int)roundf(pressureHpa);
+
+    if (
+        displayedPressure !=
+        previousBarometerReadout)
+    {
+        int pressureTextWidth =
+            tft.textWidth(
+                pressureText
+            );
+
+        int clearWidth =
+            pressureTextWidth >
+                    previousBarometerReadoutWidth
+                ? pressureTextWidth
+                : previousBarometerReadoutWidth;
+
+        clearWidth += 2;
+
+        tft.fillRect(
+            BARO_CX - clearWidth / 2,
+            146,
+            clearWidth,
+            28,
+            themeBackground()
+        );
+
+        tft.drawString(
+            pressureText,
+            BARO_CX,
+            160
+        );
+
+        previousBarometerReadout =
+            displayedPressure;
+
+        previousBarometerReadoutWidth =
+            pressureTextWidth;
+    }
 
     if (
         previousBarometerPressure >=
